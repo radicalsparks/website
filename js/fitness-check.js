@@ -90,7 +90,7 @@
       block(R.saetzeLabel, R.saetze, R.saetzeLead) + block('Was das nicht heißt', R.nicht) + block('Dein nächstes Level', R.level) +
       '<div class="fc-next"><h4 style="margin-top:0">Dein nächster Schritt</h4><p style="margin:0 0 20px">' + esc(R.schritt) + '</p>' +
       '<a class="btn btn-primary" href="emotions-gym.html">Kostenlosen Probemonat starten</a></div>' +
-      (w >= 1 && w <= 4 ? '<p class="fc-wert">Dein Fitness-Wert: <b>' + String(w).replace('.', ',') + '</b> (auf einer Skala von 1 bis 4). Mach den Check in ein paar Wochen nochmal, dann siehst du, wie du dich entwickelst. Dein Ergebnis hast du auch per Mail bekommen.</p>' : '');
+      (w >= 1 && w <= 4 ? '<p class="fc-wert">Dein Check-Wert: <b>' + String(w).replace('.', ',') + '</b> (auf einer Skala von 1 bis 4). Mach den Check in ein paar Wochen nochmal, dann siehst du, wie du dich entwickelst. Dein Ergebnis hast du auch per Mail bekommen.</p>' : '');
     show('fc-result');
     window.addEventListener('load', function () { setTimeout(scrollToApp, 300); });
   }

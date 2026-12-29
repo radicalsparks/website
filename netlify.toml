@@ -133,6 +133,11 @@
   status = 301
 
 [[redirects]]
+  from = "/nervensystem-check"
+  to = "/fitness-check.html"
+  status = 301
+
+[[redirects]]
   from = "/test"
   to = "/fitness-check.html"
   status = 301
