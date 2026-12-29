@@ -17,7 +17,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Vertrag im Formular -> Stripe-Produkt
 const CONTRACTS = {
-  '12m':   { label: 'Jahresmitgliedschaft', product: 'prod_VLHTt91NnyVYXD', minTerm: 12 },
+  'monat': { label: 'Mitgliedschaft monatlich kündbar', product: 'prod_VtlNZScBIEbJ5h', minTerm: 0, flex: true },
+  '12m':   { label: 'Jahresabo / Jahresmitgliedschaft', product: 'prod_VLHTt91NnyVYXD', minTerm: 12 },
   '3m':    { label: '3-Monatsmitgliedschaft', product: 'prod_VLHT311nc0ee8t', minTerm: 3 },
   'pt12m': { label: 'Jahresmitgliedschaft + Personal Training', product: 'prod_VLHTaW4C4JpCvu', minTerm: 12 },
   'pt3m':  { label: '3-Monatsmitgliedschaft + Personal Training', product: 'prod_VLHTOqYnMal1Dq', minTerm: 3 },
@@ -94,6 +95,13 @@ async function processStripe(key, form, nowTs) {
   if (sub.status === 'trialing' && sub.trial_end && (!requestedTs || requestedTs <= sub.trial_end)) {
     await stripeCall(key, 'POST', '/subscriptions/' + sub.id, { cancel_at_period_end: 'true' });
     return { endTs: sub.trial_end, action: 'trial', note: 'Abo ' + sub.id + ' endet mit dem Probetraining am ' + fmtDateTime(sub.trial_end) + ', keine Zahlung.' };
+  }
+
+  // Monatlich kündbar: endet zum Ende des laufenden Monats
+  if (contract.flex) {
+    await stripeCall(key, 'POST', '/subscriptions/' + sub.id, { cancel_at_period_end: 'true' });
+    const periodEnd = sub.current_period_end || (sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].current_period_end) || null;
+    return { endTs: periodEnd, action: 'period_end', note: 'Abo ' + sub.id + ' (monatlich kündbar) endet zum Ende des laufenden Monats' + (periodEnd ? ' am ' + fmtDate(periodEnd) : '') + '.' };
   }
 
   const months = parseInt((sub.metadata && sub.metadata.min_term_months) || '', 10) || contract.minTerm;

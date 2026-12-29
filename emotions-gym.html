@@ -767,8 +767,8 @@ function rsDeclineCookies(){ try { localStorage.setItem('rs_cookie_consent','dec
 // ---- Preise (Stripe) ----
 // Stripe-Zahlungslinks (live, mit 30 Tagen Testphase). Fehlt ein Link (null), öffnet der Button eine vorausgefüllte E-Mail.
 var RS_LINKS = {
-  jahr:  null,
-  monat: null
+  jahr:  'https://buy.stripe.com/9B68wP2f0d38cce5b3b3q0h',
+  monat: 'https://buy.stripe.com/eVqfZh2f03syb8a1YRb3q0i'
 };
 var RS_NAMES = { jahr: 'Emotions-Gym Jahresabo (20 € im Monat)', monat: 'Emotions-Gym monatlich kündbar (35 € im Monat)' };
 document.querySelectorAll('.price-cta').forEach(function(cta){
