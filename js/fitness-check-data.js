@@ -1,61 +1,62 @@
-// Fitness-Check "Wie holst du dir deinen Spark zurück?"
-// Quelle: Doc https://claude.ai/artifact/9eQFtfAV2gvUPrDYLdwDSw (Stand 12.11.2026)
+// Nervensystem-Check "Wo steht dein Nervensystem?"
+// Quelle: Doc https://claude.ai/artifact/9eQFtfAV2gvUPrDYLdwDSw (Fragen: Tab "Entwurf Nervensystem-Check", freigegeben 29.12.2026)
 // Jede Antwort hat eine Stufe 1 bis 4 (wird nicht angezeigt). Auswertung: Mehrheit, bei Gleichstand die niedrigere Stufe.
 window.RS_FC = {
   questions: [
-    { q: 'Wenn du an das Leben denkst, das du dir eigentlich wünschst: Was beschreibt das am besten?', a: [
-      [1, 'Ich hab keine klare Vorstellung, nur ein Gefühl, dass da mehr sein müsste.'],
-      [2, 'Ich weiß ziemlich genau, was ich mir wünsche, aber ich hab noch keinen konkreten Schritt dahin gemacht.'],
-      [3, 'Ich hab schon Schritte unternommen, aber ich fall immer wieder ins Alte zurück.'],
-      [4, 'Ich arbeite regelmäßig darauf hin und komme spürbar voran, auch wenn’s mich noch Kraft kostet.']] },
-    { q: 'Wenn du an deine Partnerschaft denkst (oder an dein Verhältnis zur Liebe, falls du Single bist): Was trifft am ehesten zu?', a: [
-      [1, 'Ich weiß eigentlich gar nicht genau, was ich mir hier wünsche, nur, dass etwas fehlt.'],
-      [2, 'Ich weiß, was ich mir wünsche, aber ich trau mich nicht, danach zu handeln.'],
-      [3, 'Ich hab schon angefangen, was zu verändern, aber sobald’s unbequem wird, fall ich zurück in alte Muster.'],
-      [4, 'Ich arbeite kontinuierlich an mehr Nähe oder Verbindlichkeit, auch wenn’s mich noch Überwindung kostet.']] },
-    { q: 'In deinen engsten Beziehungen (Familie, Kinder, Freundinnen): Was beschreibt dich am besten?', a: [
-      [1, 'Ich kann kaum sagen, was mir hier eigentlich fehlt.'],
-      [2, 'Ich merk genau, was ich mir wünsche, aber ich mach nichts, um es zu verändern.'],
-      [3, 'Ich hab schon mal versucht, mehr Nähe zu suchen, aber ich zieh mich schnell wieder zurück.'],
-      [4, 'Ich pflege bewusst tiefere Verbindungen, auch wenn’s Verletzlichkeit braucht.']] },
-    { q: 'Wenn’s um Geld geht: Was trifft am ehesten zu?', a: [
-      [1, 'Ich weiß nicht mal genau, was „finanzielle Freiheit“ für mich persönlich bedeuten würde.'],
-      [2, 'Ich weiß genau, was ich verändern müsste, aber ich schieb’s vor mir her.'],
-      [3, 'Ich hab schon Anläufe gemacht, aber nach ein paar Wochen fall ich zurück in alte Gewohnheiten.'],
-      [4, 'Ich setz konsequent um, was ich mir vorgenommen habe, auch wenn’s noch Überwindung kostet.']] },
-    { q: 'Bei deiner Arbeit oder deinem Beruf: Was beschreibt dich am besten?', a: [
-      [1, 'Ich hab keine klare Vorstellung, was mich wirklich erfüllen würde.'],
-      [2, 'Ich weiß, was ich verändern will, aber ich komme nicht in die Umsetzung.'],
-      [3, 'Ich hab schon losgelegt, aber sobald’s schwierig wird, verliere ich den Antrieb.'],
-      [4, 'Ich bleib dran an dem, was mir wichtig ist, auch an schwierigen Tagen.']] },
-    { q: 'Wenn’s um Zeit für dich und deine Energie geht: Was trifft zu?', a: [
-      [1, 'Ich weiß gar nicht mehr richtig, was mir guttun würde, wenn ich mal Zeit für mich hätte.'],
-      [2, 'Ich weiß genau, was mir guttun würde, aber am Ende des Tages bleibt für mich nichts übrig.'],
-      [3, 'Ich nehme mir immer wieder Zeit für mich, aber sobald es voll wird, fällt sie als Erstes weg.'],
-      [4, 'Ich halte mir regelmäßig Zeit für mich frei, auch wenn alle anderen auch etwas von mir wollen.']] },
-    { q: 'Wenn du an dein Verhältnis zu dir selbst denkst: Was beschreibt dich am ehesten?', a: [
-      [1, 'Ich kenn mich selbst kaum gut genug, um zu wissen, was ich brauche.'],
-      [2, 'Ich weiß, was mir guttun würde, mach’s aber nicht.'],
-      [3, 'Ich übe mich immer wieder darin, falle aber schnell in alte Selbstkritik zurück.'],
-      [4, 'Ich bin mir selbst regelmäßig ein guter Begleiter, auch wenn’s Übung braucht.']] },
-    { q: 'Wenn du dir ein neues Ziel setzt, was passiert meistens?', a: [
-      [1, 'Ich setz mir eigentlich selten wirklich konkrete Ziele, es bleibt meist vage.'],
-      [2, 'Ich setz mir das Ziel, aber der erste Schritt bleibt aus.'],
-      [3, 'Ich starte voller Motivation, aber nach ein paar Tagen oder Wochen ebbt’s ab.'],
-      [4, 'Ich bleib dran, auch wenn die Anfangsmotivation nachlässt.']] },
-    { q: 'Wenn ein Rückschlag kommt, was ist deine typische Reaktion?', a: [
-      [1, 'Ich merk’s oft nicht mal richtig, weil ich noch gar nicht wirklich unterwegs war.'],
-      [2, 'Ich denk drüber nach, was ich anders machen müsste, aber änder selten was.'],
-      [3, 'Ich breche meistens ab und fang irgendwann wieder ganz von vorne an.'],
-      [4, 'Ich akzeptiere es, nehme wahr, was es mit mir macht, und mach dann weiter, auch wenn’s unbequem ist.']] },
-    { q: 'Welcher Satz kommt dir am häufigsten, wenn’s um Veränderung geht?', a: [
-      [1, '„Ich weiß nicht mal, was ich eigentlich will.“'],
-      [2, '„Ich weiß, was ich will, aber … (noch nicht bereit / keine Zeit / erst wenn …)“'],
-      [3, '„Ich hab’s doch schon so oft versucht.“'],
-      [4, '„Ich bleib dran, auch wenn’s schwerfällt.“']] }
+    { q: 'Du denkst an dein großes Vorhaben (Business, Karriere, Halbmarathon, Weltreise). Was passiert in deinem Körper?', a: [
+      [1, 'Eher nichts. Ich weiß gar nicht genau, welches Vorhaben das wäre.'],
+      [2, 'Mein Magen zieht sich zusammen, und ich denke schnell an etwas anderes.'],
+      [3, 'Ich spüre Vorfreude, aber auch Druck, ob ich es diesmal durchziehe.'],
+      [4, 'Ich spüre Energie und gleichzeitig eine Anspannung, die selten ganz weggeht.']]},
+    { q: 'Kurz bevor du etwas Mutiges abschickst (ein Angebot, einen Post, eine Bewerbung): Was passiert?', a: [
+      [1, 'Ich komme gar nicht an diesen Punkt, weil ich nicht weiß, was ich abschicken will.'],
+      [2, 'Mein Herz klopft, und ich lösche es wieder oder schiebe es auf morgen.'],
+      [3, 'Ich schicke es ab, aber beim nächsten Mal fällt es mir wieder genauso schwer.'],
+      [4, 'Ich schicke es ab und brauche danach lange, bis ich runterkomme.']]},
+    { q: 'Abends im Bett: Was macht dein Kopf?', a: [
+      [1, 'Er ist leer und müde. Was ich eigentlich will, spüre ich kaum.'],
+      [2, 'Er spielt durch, was alles schiefgehen könnte, wenn ich anfange.'],
+      [3, 'Er macht neue Pläne, obwohl ich die alten noch nicht zu Ende gebracht habe.'],
+      [4, 'Er geht die To-do-Liste von morgen durch, auch wenn heute viel geklappt hat.']]},
+    { q: 'Im Meeting fragt dich jemand nach deiner Meinung. Was passiert?', a: [
+      [1, 'Was ich eigentlich gedacht habe, merke ich erst später.'],
+      [2, 'Ich spüre einen Kloß im Hals und sage lieber etwas Sicheres.'],
+      [3, 'Mal sage ich es, mal nicht, je nachdem, wie es mir gerade geht.'],
+      [4, 'Ich sage es klar, bin danach aber angespannt, wie es angekommen ist.']]},
+    { q: 'Du bekommst Kritik oder ein Nein. Was passiert in dir?', a: [
+      [1, 'Ich ziehe mich zurück und weiß danach nicht mehr, was ich eigentlich wollte.'],
+      [2, 'Ich fühle mich bestätigt, dass ich es lieber gar nicht erst versucht hätte.'],
+      [3, 'Es wirft mich ein paar Tage raus, dann fange ich neu an.'],
+      [4, 'Ich mache weiter, aber es arbeitet noch lange in mir.']]},
+    { q: 'Du hast eine Stunde nur für dich. Was passiert?', a: [
+      [1, 'Ich weiß nicht, was mir guttun würde, und lande am Handy.'],
+      [2, 'Ich nehme mir mein Projekt vor und finde dann etwas anderes, das dringender ist.'],
+      [3, 'Ich arbeite daran, wenn ich motiviert bin. Sonst nicht.'],
+      [4, 'Ich nutze sie produktiv und merke erst spät, dass ich keine Pause gemacht habe.']]},
+    { q: 'Ein Gefühl wird unangenehm (Angst, Scham, Unsicherheit). Was machst du meistens?', a: [
+      [1, 'Ich merke es kaum und mache einfach weiter wie immer.'],
+      [2, 'Ich lenke mich ab, mit Handy, Essen, Arbeit oder noch mehr Planen.'],
+      [3, 'Ich bleibe eine Weile dabei, aber irgendwann breche ich ab.'],
+      [4, 'Ich kann es meistens halten und trotzdem handeln. Es kostet nur viel Kraft.']]},
+    { q: 'Du setzt dir ein neues Ziel. Was passiert in den ersten Wochen?', a: [
+      [1, 'Ich setze mir selten Ziele, weil ich nicht weiß, welches das richtige ist.'],
+      [2, 'Ich plane und recherchiere viel, der erste echte Schritt lässt auf sich warten.'],
+      [3, 'Ich starte stark, nach zwei, drei Wochen wird es weniger.'],
+      [4, 'Ich bleibe dran, aber die Freude über meine Fortschritte kommt selten bei mir an.']]},
+    { q: 'Nach einem anstrengenden Tag: Wie kommst du runter?', a: [
+      [1, 'Ich bin eher leer als aufgedreht.'],
+      [2, 'Mein Kopf kreist um alles, was ich noch nicht angefangen habe.'],
+      [3, 'Mal schnell, mal gar nicht, je nachdem, ob der Tag gut lief.'],
+      [4, 'Mit festen Routinen geht es. Ohne sie bleibt der Druck.']]},
+    { q: 'Welchen Satz denkst du am häufigsten?', a: [
+      [1, '„Ich weiß nicht, was ich eigentlich will.“'],
+      [2, '„Ich weiß, was ich will, aber jetzt noch nicht.“'],
+      [3, '„Diesmal ziehe ich es wirklich durch.“'],
+      [4, '„Ich schaffe das, aber es ist anstrengend.“']]}
   ],
   results: {
     1: {
+      nerv: 'Dein Nervensystem läuft gerade eher auf Sparflamme. Wünsche sind da, aber leise.',
       typ: 'Klarheit finden',
       claim: 'Dein Spark kommt zurück, wenn du spürst, was du wirklich willst.',
       intro: 'Du ahnst, dass in deinem Leben mehr möglich wäre. Aber es ist noch kein klares Bild, eher ein diffuses Gefühl, dass etwas fehlt. Dich festzulegen fühlt sich schwer an, vielleicht sogar riskant. Und im Alltag, zwischen allem, was erledigt werden muss, kommst du kaum dazu, mal hinzuspüren.',
@@ -70,6 +71,7 @@ window.RS_FC = {
       schritt: 'Im Emotions-Gym findest du heraus, was du wirklich willst, über das Fühlen statt übers Grübeln. Probier es einen Monat kostenlos aus und hol dir deinen Spark zurück.'
     },
     2: {
+      nerv: 'Dein Nervensystem schlägt kurz vor dem ersten Schritt Alarm. Grübeln fühlt sich sicherer an als Handeln.',
       typ: 'Den ersten Schritt gehen',
       claim: 'Dein Spark kommt zurück, wenn du dem Gefühl begegnest, das dich bisher zurückhält.',
       intro: 'Du weißt ziemlich genau, was du dir wünschst. Aber sobald’s konkret wird, hält dich etwas zurück, meistens ein Gefühl, das du noch nicht klar benennen kannst. Und weil immer etwas anderes wichtiger ist, rutscht dein Wunsch jeden Tag ein Stück weiter nach hinten.',
@@ -84,6 +86,7 @@ window.RS_FC = {
       schritt: 'Im Emotions-Gym trainierst du, dem Gefühl zu begegnen, das dich bisher zurückhält, Schritt für Schritt und in deinem Tempo. Teste es einen Monat kostenlos und hol dir deinen Spark zurück.'
     },
     3: {
+      nerv: 'Dein Nervensystem springt an und fällt wieder ab. Der Start klappt, das Dranbleiben kostet.',
       typ: 'Dranbleiben trainieren',
       claim: 'Dein Spark kommt zurück, wenn du auch dann weitermachst, wenn’s unbequem wird.',
       intro: 'Du kommst ins Handeln, das ist schon viel mehr, als die meisten schaffen. Aber sobald’s unbequem wird, fällst du zurück ins Alte. Der Anfang ist bei dir nie das Problem. Das Dranbleiben schon, vor allem, wenn der Alltag wieder alles von dir will.',
@@ -98,6 +101,7 @@ window.RS_FC = {
       schritt: 'Dranbleiben ist Training. Im Emotions-Gym trainierst du regelmäßig mit uns und mit Menschen, die mittrainieren, genau dann, wenn du sonst aussteigen würdest. Der erste Monat ist kostenlos. Hol dir deinen Spark zurück.'
     },
     4: {
+      nerv: 'Dein Nervensystem ist oft hochgefahren und kommt schwer runter. Du handelst, aber mit Druck.',
       typ: 'Leichtigkeit trainieren',
       claim: 'Dein Spark kommt zurück, wenn du die guten Gefühle genauso trainierst wie das Dranbleiben.',
       intro: 'Du handelst und bleibst dran, das ist schon außergewöhnlich viel. Der nächste Schritt für dich ist nicht mehr Handeln, sondern mehr Leichtigkeit dabei: dass es sich zunehmend nach dir selbst anfühlt statt nach Anstrengung. Und dass du nicht nur funktionierst, sondern wieder spürst, wofür du das alles machst.',

@@ -84,7 +84,7 @@
     var block = function (lab, txt, lead) { return txt ? '<h4>' + lab + '</h4><p>' + (lead ? '<i>' + esc(lead) + '</i> · ' : '') + esc(txt) + '</p>' : ''; };
     $('fc-result').innerHTML =
       '<span class="eyebrow">Dein Ergebnis</span><h2><em>' + esc(R.typ) + '</em></h2>' +
-      '<p class="claim">' + esc(R.claim) + '</p><p>' + esc(R.intro) + '</p>' +
+      '<p class="claim">' + esc(R.claim) + '</p>' + (R.nerv ? '<p><strong>' + esc(R.nerv) + '</strong></p>' : '') + '<p>' + esc(R.intro) + '</p>' +
       block('Anzeichen', R.anzeichen) + block('Typisches Verhalten', R.verhalten) +
       '<div class="kennst"><h4 style="margin-top:0">Kennst du das?</h4><p style="margin:0">' + esc(R.kennst) + '</p></div>' +
       block(R.saetzeLabel, R.saetze, R.saetzeLead) + block('Was das nicht heißt', R.nicht) + block('Dein nächstes Level', R.level) +
